@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Search - Project 0</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .theme-toggle {
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 24px;
+            border: 1px solid #dfe1e5;
+            background-color: #f8f9fa;
+            font-family: arial, sans-serif;
+            font-size: 14px;
+            margin-right: 15px;
+            transition: all 0.2s;
+        }
+        /* استایل کلمه images زیر لوگو */
+        .sub-label {
+            color: #4285f4;
+            font-family: arial, sans-serif;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-links">
+            <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 Dark Mode</button>
+            <a href="index.html">Google Search</a>
+        </div>
+    </header>
+
+    <main class="center-content">
+        <div style="text-align: center;">
+            <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" alt="Google Logo" class="logo" id="google-logo">
+            <span class="sub-label">images</span>
+        </div>
+        
+        <form action="https://google.com/search">
+            <input type="hidden" name="tbm" value="isch">
+            <div class="search-container">
+                <input type="text" name="q" class="search-input" autofocus placeholder="Search Images">
+            </div>
+            <div class="buttons">
+                <input type="submit" value="Image Search">
+            </div>
+        </form>
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('theme-btn');
+            const logo = document.getElementById('google-logo');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                btn.innerHTML = "🌙 Dark Mode";
+                logo.src = "https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png";
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                btn.innerHTML = "☀️ Light Mode";
+                logo.src = "https://www.google.com/images/branding/googlelogo/2x/googlelogo_light_color_272x92dp.png";
+            }
+        }
+    </script>
+</body>
+</html>
